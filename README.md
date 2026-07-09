@@ -80,3 +80,14 @@ Personality is configurable and swappable.
 - Current app project: `code/evdb.cortex.app`
 - Current startup uses .NET Generic Host + DI via `Program.cs`
 - `AppHost` is the application lifecycle entry
+
+## Next Steps (TODO)
+
+- [ ] Add Microsoft Agents Framework and register an agent through DI, run it from `AppHost.RunAsync`
+- [ ] Add a console input loop in `AppHost.RunAsync` that reads user input, sends it to the agent, and exits cleanly on a quit command (for example `exit` or `quit`)
+- [ ] Add strongly typed options classes for configuration sections and bind them via DI
+- [ ] Add initial Microsoft Graph integration skeleton (auth + To Do + Calendar client abstractions)
+- [ ] Add GitHub signal integration abstraction (work items, PRs, notifications)
+- [ ] Add persona loading from `personas/*.json` and inject persona prompt context
+- [ ] Add model provider abstraction with swappable local and Azure AI Foundry implementations
+- [ ] Add tests for startup/config wiring and `AppHost` lifecycle behavior
