@@ -27,6 +27,27 @@ This file defines basic rules for agents working in this repository.
 - Do not replace Generic Host default configuration loading with manual config wiring unless explicitly requested.
 - Keep `appsettings.json` copied to output.
 
+## Agent framework conventions
+
+- Use **Microsoft Agent Framework** for agent-based functionality.
+- Prefer **`AIAgent` registered through DI** over custom wrapper interfaces/classes unless an agent needs a domain-specific API beyond `RunAsync(...)`.
+- Register multiple agents as **keyed services**.
+- Prefer a **shared `IChatClient`** when agents use the same model endpoint/configuration. If agents later need different models or providers, promote `IChatClient` registrations to keyed services as well.
+- Keep agent registrations in `Program.cs` and resolve them in `AppHost` or other DI-managed services.
+- Prefer **provider-agnostic chat-client wiring** where possible so model backends can be swapped through configuration without changing agent code.
+
+## Constants conventions
+
+- Use the shared `Constants` file for agent keys and other reusable constant strings.
+- Do not duplicate well-known string literals across registrations, configuration lookups, and consumers.
+- Add new nested groupings in `Constants` when introducing related constants to keep names organized.
+
+## Model connectivity conventions
+
+- Use the `Model` configuration section for model connectivity settings.
+- When using `AzureOpenAIClient`, configure the **resource root endpoint only** (for example `https://my-resource.services.ai.azure.com/`) and do **not** include `/openai/v1` in configuration.
+- Use `DefaultAzureCredential` for Azure-hosted model access unless a change explicitly requires a different authentication mechanism.
+
 ## C# style conventions
 
 - Prefer primary constructors for DI-driven classes where possible.
