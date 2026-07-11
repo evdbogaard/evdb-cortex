@@ -83,7 +83,6 @@ Personality is configurable and swappable.
 
 ## Next Steps (TODO)
 
-- [ ] Add Microsoft Agents Framework and register an agent through DI, run it from `AppHost.RunAsync`
 - [ ] Add a console input loop in `AppHost.RunAsync` that reads user input, sends it to the agent, and exits cleanly on a quit command (for example `exit` or `quit`)
 - [ ] Add strongly typed options classes for configuration sections and bind them via DI
 - [ ] Add initial Microsoft Graph integration skeleton (auth + To Do + Calendar client abstractions)
