@@ -33,7 +33,8 @@ This file defines basic rules for agents working in this repository.
 - Prefer **`AIAgent` registered through DI** over custom wrapper interfaces/classes unless an agent needs a domain-specific API beyond `RunAsync(...)`.
 - Register multiple agents as **keyed services**.
 - Prefer a **shared `IChatClient`** when agents use the same model endpoint/configuration. If agents later need different models or providers, promote `IChatClient` registrations to keyed services as well.
-- Keep agent registrations in `Program.cs` and resolve them in `AppHost` or other DI-managed services.
+- Keep agent composition in `Program.cs` (for example, calling `builder.Services.AddHelloAgent()`), while registration implementation can live in dedicated service-collection extension classes.
+- Resolve agents in `AppHost` or other DI-managed services.
 - Prefer **provider-agnostic chat-client wiring** where possible so model backends can be swapped through configuration without changing agent code.
 
 ## Constants conventions
